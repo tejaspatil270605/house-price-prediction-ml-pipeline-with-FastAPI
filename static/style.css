@@ -1,3 +1,4 @@
+
 body{
     /* background-image: url("/static/house_image.jpg");  */
     background-size: contain;
@@ -10,18 +11,17 @@ body{
     font-weight: bold;
 }
 
-input{
-    background-color:rgb(211, 198, 198);
-}
+
 
 form{
     background: rgba(253, 252, 252, 0.7);
     padding: 20px;
     margin: auto;
     margin-top:20px;
-    width: 90%;
+    width: 200%;
     border-radius: 20px;
     max-width: 400px;
+    
     
 }
 
