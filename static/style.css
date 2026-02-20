@@ -1,7 +1,8 @@
 body{
-    background-image: url("/static/house_image.jpg");
-    background-size: cover;
+    /* background-image: url("/static/house_image.jpg");  */
+    background-size: contain;
     background-repeat: no-repeat;
+    background-color: rgb(226, 219, 219);
     background-position: center;
     font-family: Arial;
     text-align: center;
@@ -9,25 +10,19 @@ body{
     font-weight: bold;
 }
 
-body::before{
-    content: "";
-    position: fixed;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    backdrop-filter: blur(4px);
-    z-index:-1;
+input{
+    background-color:rgb(211, 198, 198);
 }
 
 form{
-    background: rgba(173, 165, 165, 0.7);
-    padding: 5px;
+    background: rgba(253, 252, 252, 0.7);
+    padding: 20px;
     margin: auto;
     margin-top:20px;
-    width: 28%;
+    width: 90%;
     border-radius: 20px;
     max-width: 400px;
+    
 }
 
 input, select{
@@ -39,7 +34,7 @@ input, select{
 }
 
 input[type="submit"]{
-    background: orange;
+    background-color: orange;
     color: black;
     font-weight: bold;
     cursor: pointer;
@@ -55,11 +50,13 @@ select{
 }
 
 h2{
-    color:#0A2A66;
+    color:#eff1f5;
     font-family: 'Times New Roman';
     font-size: 32px;
     margin-top: 5px;
     margin-bottom: 3px;
+    padding: 20px;
+    background-color: darkgoldenrod;
 }
 
 h3{
