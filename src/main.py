@@ -12,6 +12,7 @@ from sklearn.preprocessing import StandardScaler,PowerTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import OneHotEncoder
 from sklearn.compose import ColumnTransformer
+from Custom_Transformer import IQR_clipping
 from xgboost import XGBRegressor
 from sklearn.metrics import (r2_score,mean_absolute_error,
                              mean_squared_error)
@@ -73,30 +74,7 @@ def splitting_data(data):
     except Exception as e :
         logging.error(f"Error during splitting the data : {e}")
         raise e 
-class IQR_clipping(BaseEstimator,TransformerMixin):
-    def __init__(self):
-            self.bounds = {}
-
-    def fit(self,x,y=None):
-        x = pd.DataFrame(x)
-        for col in x.columns:
-            Q1 = x[col].quantile(0.25)
-            Q3 = x[col].quantile(0.75)
-            IQR = Q3-Q1
-                
-            lower_limit = Q1 - 1.5 * IQR
-            upper_limit = Q3 + 1.5 * IQR
-
-            self.bounds[col] = (lower_limit,upper_limit)
-
-        return self
-        
-    def transform(self,x):
-        x = pd.DataFrame(x)
-        for col,(lower,upper) in self.bounds.items():
-            x[col] = x[col].clip(lower,upper)
-        return x
-    
+   
 # Seperate Label and Features:-
 def separate_features_label(train_data,test_data):
     try:
