@@ -8,19 +8,18 @@ st.image("house_image.jpg")
 st.write("Enter The Details")
 
 
-
 # Input_fields
 
-longitude = st.number_input("Longitude")
-latitude = st.number_input("Latitude")
-housing_median_age = st.number_input("Housing Median Age")
-total_rooms = st.number_input("Total Rooms")
-total_bedrooms = st.number_input("Total Bedrooms")
-population = st.number_input("Population")
-households = st.number_input("Housholds")
-median_income = st.number_input("Median Income")
-ocean_proximity = st.selectbox("Ocean Proximity",options=["<1H OCEAN","INLAND","NEAR BAY","NEAR OCEAN","ISLAND"])
-
+longitude = st.number_input("Location Longitude :")
+latitude = st.number_input("Location Latitude :")
+housing_median_age = st.number_input("Age Of The House (Years) :")
+total_rooms = st.number_input("Total Room In Area :")
+total_bedrooms = st.number_input("Total Bedrooms In Area :")
+population = st.number_input("Total Population Of Area :")
+households = st.number_input("Number Of Families In This Area :")
+median_income = st.number_input("Average Income In This Area :")
+ocean_proximity = st.selectbox("Distance From Ocean",options=["Less Than 1 Hour From Ocean",
+                                                              "Inland (Away From Ocean)","Near Bay Area (Like Coastal Area)","Near Ocean","Island"])
 
 if st.button("Predict House Price"):
     input_data = {
@@ -43,6 +42,6 @@ if st.button("Predict House Price"):
         else:
             st.error(f"API Error : {response.status_code} - {response.text}")
     except requests.exceptions.ConnectionError:
-        st.error("could not connect to the fast api")
+        st.error("Could not connect to the fast api")
 
         

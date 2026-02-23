@@ -17,14 +17,18 @@ app = FastAPI()
 
 class UserInput(BaseModel):
     longitude : Annotated[float,Field(...,description="Enter Longitude Of House")]
-    latitude : Annotated[float,Field(...,description="Enter latitude of the house")]
+    latitude : Annotated[float,Field(...,description="Enter latitude Of House")]
     housing_median_age : Annotated[float,Field(...,gt=0,description="Enter House Age")]
     total_rooms : Annotated[int,Field(...,gt=0,description="Enter Total Room")]
     total_bedrooms : Annotated[int,Field(...,gt=0,description="Enter Total Bedrooms")]
-    population : Annotated[float,Field(...,gt=0,description="ENter Total Population of the area")]
-    households : Annotated[float,Field(...,gt=0,description="ENter the housholds details")]
-    median_income : Annotated[float,Field(...,gt=0,description="Enter Median_Income")]
-    ocean_proximity : Annotated[Literal["<1H OCEAN","INLAND","NEAR BAY","NEAR OCEAN","ISLAND"],Field(...,description="Enter Ocean Proximity")]
+    population : Annotated[float,Field(...,gt=0,description="Enter Total Population of the Area")]
+    households : Annotated[float,Field(...,gt=0,description="Enter the Total Families in This Area")]
+    median_income : Annotated[float,Field(...,gt=0,description="Enter Average Income")]
+    ocean_proximity : Annotated[Literal["Less Than 1 Hour From Ocean",
+                                                              "Inland (Away From Ocean)",
+                                                              "Near Bay Area (Like Coastal Area)",
+                                                              "Near Ocean",
+                                                              "Island"],Field(...,description="Enter Ocean Proximity")]
 
 @app.post("/predict")
 def predict(data:UserInput):
@@ -34,5 +38,5 @@ def predict(data:UserInput):
 
     prediction = model.predict(input_df)
 
-    return JSONResponse(status_code=200,content={"prediction is":float(prediction[0])})
+    return JSONResponse(status_code=200,content={"prediction is":round(float(prediction[0]),2)})
 
